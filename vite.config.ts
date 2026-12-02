@@ -1,7 +1,7 @@
 ﻿import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
-import { resolve } from 'path';
+import { resolve } from 'node:path';
 
 export default defineConfig({
   // GitHub Pages serves this project at https://pramesh-bhurtel.github.io/fire-ninja/,
@@ -40,13 +40,13 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      '@': resolve(__dirname, 'src'),
+      '@': resolve(import.meta.dirname, 'src'),
       // Bundle Phaser from its per-module CJS source instead of the single-file
       // dist/phaser.esm.js bundle, so manualChunks can split it into chunks
       // below the 500 KB pre-gzip budget.
-      phaser: resolve(__dirname, 'node_modules/phaser/src/phaser.js'),
+      phaser: resolve(import.meta.dirname, 'node_modules/phaser/src/phaser.js'),
       // Stub Phaser's dev-only WebGL inspector dependency (never enabled at runtime)
-      phaser3spectorjs: resolve(__dirname, 'vendor/phaser3spectorjs.js'),
+      phaser3spectorjs: resolve(import.meta.dirname, 'vendor/phaser3spectorjs.js'),
     },
   },
   test: {
