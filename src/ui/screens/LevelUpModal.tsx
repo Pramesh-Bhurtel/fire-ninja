@@ -1,3 +1,4 @@
+import type React from 'react';
 import { useEffect } from 'react';
 
 export function LevelUpModal({ level, onDismiss }: { level: number; onDismiss: () => void }) {
@@ -12,7 +13,7 @@ export function LevelUpModal({ level, onDismiss }: { level: number; onDismiss: (
       style={{
         position: 'fixed',
         inset: 0,
-        zIndex: 'var(--z-modal)' as unknown as number,
+        zIndex: 'var(--z-modal)' as React.CSSProperties['zIndex'],
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',

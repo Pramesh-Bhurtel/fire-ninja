@@ -1,3 +1,4 @@
+import type React from 'react';
 import Phaser from 'phaser';
 import { useEffect, useRef } from 'react';
 import { createGame } from '../game/GameFactory';
@@ -46,7 +47,8 @@ export function GameContainer() {
         position: 'fixed',
         top: 0,
         left: 0,
-        background: '#0c0c0c',
+        background: 'var(--color-bg)',
+        zIndex: 'var(--z-game)' as React.CSSProperties['zIndex'],
       }}
     />
   );

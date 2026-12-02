@@ -1,3 +1,4 @@
+import type React from 'react';
 import { useEffect, useState } from 'react';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -35,7 +36,7 @@ export function PWAInstallPrompt() {
         bottom: 'var(--space-6)',
         left: '50%',
         transform: 'translateX(-50%)',
-        zIndex: 'var(--z-toast)' as unknown as number,
+        zIndex: 'var(--z-toast)' as React.CSSProperties['zIndex'],
       }}
     >
       <div
@@ -48,7 +49,7 @@ export function PWAInstallPrompt() {
           whiteSpace: 'nowrap',
         }}
       >
-        <span style={{ fontSize: '1.5rem' }}>🔥</span>
+        <span style={{ fontSize: 'var(--font-size-xl)' }}>🔥</span>
         <span style={{ color: 'var(--color-text-muted)', fontSize: 'var(--font-size-sm)' }}>
           Add Fire Ninja to home screen
         </span>
@@ -66,7 +67,9 @@ export function PWAInstallPrompt() {
             border: 'none',
             color: 'var(--color-text-muted)',
             cursor: 'pointer',
+            fontSize: 'var(--font-size-base)',
           }}
+          aria-label="Dismiss install prompt"
         >
           ✕
         </button>

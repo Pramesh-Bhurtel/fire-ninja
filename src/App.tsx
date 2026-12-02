@@ -12,12 +12,14 @@ import { Leaderboard } from './ui/screens/Leaderboard';
 import { LevelUpModal } from './ui/screens/LevelUpModal';
 import { RankUpCelebration } from './ui/screens/RankUpCelebration';
 import { SkillUnlockNotification } from './ui/screens/SkillUnlockNotification';
+import { MemeSoundboard } from './ui/screens/MemeSoundboard';
 import { PWAInstallPrompt } from './ui/screens/PWAInstallPrompt';
 import { ARModeSetup } from './ui/screens/ARModeSetup';
 import { ARModeHUD } from './ui/screens/ARModeHUD';
 import { useGameStore } from './stores/GameStore';
 import { useARStore } from './stores/ARStore';
 import { GameEvents } from './stores/PlayerStore';
+import type { ARModeScene } from './scenes/ARModeScene';
 
 export default function App() {
   const gamePhase = useGameStore((s) => s.gamePhase);
@@ -27,8 +29,8 @@ export default function App() {
   const [levelUpData, setLevelUpData] = useState<{ level: number } | null>(null);
   const [rankUpData, setRankUpData] = useState<{ rankName: string } | null>(null);
   const [notification, setNotification] = useState<string | null>(null);
-  // Local React flag for Settings overlay — avoids relying on Phaser SceneManager directly
   const [showSettings, setShowSettings] = useState(false);
+  const [showSoundboard, setShowSoundboard] = useState(false);
 
   useEffect(() => {
     const unsubLevel = GameEvents.on('levelUp', (d) => setLevelUpData(d as { level: number }));
@@ -60,9 +62,10 @@ export default function App() {
       {/* Phaser canvas always renders in background */}
       <GameContainer />
 
-      {/* React overlays based on game phase */}
-      {gamePhase === 'booting' && <BootScreen progress={1} />}
-      {gamePhase === 'menu' && !showSettings && (
+      {/* Boot splash — shown until BootScene transitions to MainMenuScene */}
+      {gamePhase === 'booting' && <BootScreen />}
+      {/* Main menu */}
+      {gamePhase === 'menu' && !showSettings && currentSceneKey !== 'AchievementsScene' && currentSceneKey !== 'LeaderboardScene' && (
         <MainMenu
           onPlay={() => startScene('GameScene')}
           onAR={() => startScene('ARModeScene')}
@@ -74,9 +77,11 @@ export default function App() {
           onLeaderboard={() => {
             useGameStore.getState().setCurrentScene('LeaderboardScene');
           }}
+          onSoundboard={() => setShowSoundboard(true)}
         />
       )}
-      <GameHUD />
+      {/* In-game HUD — only during regular (non-AR) gameplay */}
+      {currentSceneKey !== 'ARModeScene' && <GameHUD />}
 
       {/* Pause/Shop panel */}
       {gamePhase === 'paused' && (
@@ -135,11 +140,12 @@ export default function App() {
         />
       )}
 
-      {/* Leaderboard screen (driven by scene key) */}
+      {/* Leaderboard screen */}
       {currentSceneKey === 'LeaderboardScene' && (
         <Leaderboard
           onBack={() => {
             useGameStore.getState().setCurrentScene('MainMenuScene');
+            useGameStore.getState().setGamePhase('menu');
           }}
         />
       )}
@@ -155,6 +161,9 @@ export default function App() {
         <SkillUnlockNotification message={notification} onDismiss={() => setNotification(null)} />
       )}
 
+      {/* Meme soundboard — available from menu */}
+      {showSoundboard && <MemeSoundboard onClose={() => setShowSoundboard(false)} />}
+
       {/* AR mode overlays — shown while the AR scene is active (setup phase) or running */}
       {(gamePhase === 'ar' || currentSceneKey === 'ARModeScene') && (
         <>
@@ -162,12 +171,13 @@ export default function App() {
             permission={arCameraPermission}
             onStart={() => {
               const game = (window as unknown as { __phaserGame?: Phaser.Game }).__phaserGame;
-              const scene = game?.scene.getScene('ARModeScene') as
-                | import('./scenes/ARModeScene').ARModeScene
-                | undefined;
+              const scene = game?.scene.getScene('ARModeScene') as ARModeScene | undefined;
               scene?.initCamera();
             }}
             onReturn={() => {
+              const game = (window as unknown as { __phaserGame?: Phaser.Game }).__phaserGame;
+              const scene = game?.scene.getScene('ARModeScene') as ARModeScene | undefined;
+              scene?.shutdown();
               startScene('MainMenuScene');
               useGameStore.getState().setGamePhase('menu');
             }}

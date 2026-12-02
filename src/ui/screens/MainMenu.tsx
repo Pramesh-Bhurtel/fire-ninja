@@ -1,9 +1,12 @@
+import type React from 'react';
+
 interface MainMenuProps {
   onPlay: () => void;
   onAR: () => void;
   onSettings: () => void;
   onAchievements: () => void;
   onLeaderboard: () => void;
+  onSoundboard: () => void;
 }
 
 function NavButton({
@@ -27,9 +30,9 @@ function NavButton({
       style={{
         width: '100%',
         maxWidth: '280px',
-        padding: '14px 24px',
+        padding: 'var(--space-3) var(--space-6)',
         fontSize: 'var(--font-size-lg)',
-        marginBottom: '12px',
+        marginBottom: 'var(--space-3)',
         textAlign: 'center',
       }}
     >
@@ -44,6 +47,7 @@ export function MainMenu({
   onSettings,
   onAchievements,
   onLeaderboard,
+  onSoundboard,
 }: MainMenuProps) {
   return (
     <div
@@ -55,16 +59,16 @@ export function MainMenu({
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        zIndex: 'var(--z-overlay)',
+        zIndex: 'var(--z-overlay)' as React.CSSProperties['zIndex'],
       }}
     >
       {/* Title */}
-      <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+      <div style={{ textAlign: 'center', marginBottom: 'var(--space-12)' }}>
         <div
           style={{
-            fontSize: 'clamp(2.5rem, 8vw, 5rem)',
+            fontSize: 'clamp(2.5rem, 8vw, var(--font-size-4xl))',
             fontWeight: 900,
-            background: 'linear-gradient(135deg, #ff4500, #ffcc00)',
+            background: 'linear-gradient(135deg, var(--color-primary), var(--color-accent))',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
             backgroundClip: 'text',
@@ -78,7 +82,7 @@ export function MainMenu({
           style={{
             color: 'var(--color-secondary)',
             fontSize: 'var(--font-size-lg)',
-            marginTop: '8px',
+            marginTop: 'var(--space-2)',
             fontStyle: 'italic',
           }}
         >
@@ -95,14 +99,15 @@ export function MainMenu({
         <NavButton label="⚙  SETTINGS" onClick={onSettings} tabIndex={3} />
         <NavButton label="🏆  ACHIEVEMENTS" onClick={onAchievements} tabIndex={4} />
         <NavButton label="📊  LEADERBOARD" onClick={onLeaderboard} tabIndex={5} />
+        <NavButton label="🎵  SOUNDBOARD" onClick={onSoundboard} tabIndex={6} />
       </div>
 
       {/* Version */}
       <div
         style={{
           position: 'absolute',
-          bottom: '16px',
-          right: '16px',
+          bottom: 'var(--space-4)',
+          right: 'var(--space-4)',
           color: 'var(--color-text-dim)',
           fontSize: 'var(--font-size-xs)',
         }}

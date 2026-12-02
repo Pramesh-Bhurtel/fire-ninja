@@ -1,3 +1,4 @@
+import type React from 'react';
 import { SaveManager } from '../../systems/SaveManager';
 import { RANK_NAMES } from '../../stores/PlayerStore';
 
@@ -14,7 +15,7 @@ export function Leaderboard({ onBack }: { onBack: () => void }) {
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        zIndex: 'var(--z-overlay)' as unknown as number,
+        zIndex: 'var(--z-overlay)' as React.CSSProperties['zIndex'],
         padding: 'var(--space-8)',
         overflowY: 'auto',
       }}

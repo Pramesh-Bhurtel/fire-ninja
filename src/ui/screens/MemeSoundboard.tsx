@@ -1,3 +1,4 @@
+import type React from 'react';
 import { useEffect, useState } from 'react';
 import { AudioManager } from '../../audio/AudioManager';
 
@@ -30,7 +31,6 @@ export function MemeSoundboard({ onClose }: { onClose?: () => void }) {
 
   function handlePlay(entry: MemeSoundEntry) {
     const soundKey = FILE_TO_KEY[entry.filename] ?? entry.id;
-    // "double-boom" plays boom twice with a slight delay and pitch shift
     if (entry.id === 'double-boom') {
       AudioManager.playSound('boom', 1.0, 1.0);
       setTimeout(() => AudioManager.playSound('boom', 1.2, 0.9), 200);
@@ -48,11 +48,13 @@ export function MemeSoundboard({ onClose }: { onClose?: () => void }) {
         bottom: 0,
         left: 0,
         right: 0,
-        background: 'rgba(12, 12, 12, 0.95)',
-        border: '1px solid #ff4500',
-        borderRadius: '12px 12px 0 0',
-        padding: '16px',
-        zIndex: 1000,
+        background: 'var(--color-surface)',
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)',
+        border: '1px solid var(--color-border)',
+        borderRadius: 'var(--radius-lg) var(--radius-lg) 0 0',
+        padding: 'var(--space-4)',
+        zIndex: 'var(--z-modal)' as React.CSSProperties['zIndex'],
         maxHeight: '50vh',
         overflowY: 'auto',
       }}
@@ -62,52 +64,70 @@ export function MemeSoundboard({ onClose }: { onClose?: () => void }) {
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          marginBottom: '12px',
+          marginBottom: 'var(--space-3)',
         }}
       >
-        <h2 style={{ color: '#ff4500', margin: 0, fontSize: '18px' }}>🎵 Meme Soundboard</h2>
+        <h2 style={{ color: 'var(--color-primary)', margin: 0, fontSize: 'var(--font-size-lg)' }}>
+          🎵 Meme Soundboard
+        </h2>
         {onClose && (
           <button
             onClick={onClose}
             style={{
               background: 'none',
               border: 'none',
-              color: '#aaa',
-              fontSize: '20px',
+              color: 'var(--color-text-muted)',
+              fontSize: 'var(--font-size-lg)',
               cursor: 'pointer',
+              padding: 'var(--space-1)',
+              lineHeight: 1,
             }}
+            aria-label="Close soundboard"
           >
             ✕
           </button>
         )}
       </div>
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(2, 1fr)',
-          gap: '8px',
-        }}
-      >
-        {tracks.map((track) => (
-          <button
-            key={track.id}
-            onClick={() => handlePlay(track)}
-            style={{
-              background: playing === track.id ? track.color : 'rgba(255,255,255,0.05)',
-              border: `2px solid ${track.color}`,
-              borderRadius: '8px',
-              color: playing === track.id ? '#000' : track.color,
-              padding: '12px 8px',
-              cursor: 'pointer',
-              fontSize: '14px',
-              fontWeight: 'bold',
-              transition: 'all 0.15s ease',
-            }}
-          >
-            {track.label}
-          </button>
-        ))}
-      </div>
+
+      {tracks.length === 0 ? (
+        <p
+          style={{
+            color: 'var(--color-text-muted)',
+            fontSize: 'var(--font-size-sm)',
+            textAlign: 'center',
+          }}
+        >
+          No sound tracks found.
+        </p>
+      ) : (
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(2, 1fr)',
+            gap: 'var(--space-2)',
+          }}
+        >
+          {tracks.map((track) => (
+            <button
+              key={track.id}
+              onClick={() => handlePlay(track)}
+              style={{
+                background: playing === track.id ? track.color : 'rgba(255,255,255,0.05)',
+                border: `2px solid ${track.color}`,
+                borderRadius: 'var(--radius-sm)',
+                color: playing === track.id ? '#000' : track.color,
+                padding: 'var(--space-3) var(--space-2)',
+                cursor: 'pointer',
+                fontSize: 'var(--font-size-sm)',
+                fontWeight: 700,
+                transition: 'all var(--transition-fast)',
+              }}
+            >
+              {track.label}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

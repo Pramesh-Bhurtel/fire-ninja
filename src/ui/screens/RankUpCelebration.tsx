@@ -1,3 +1,4 @@
+import type React from 'react';
 import { useEffect } from 'react';
 
 export function RankUpCelebration({
@@ -18,7 +19,7 @@ export function RankUpCelebration({
       style={{
         position: 'fixed',
         inset: 0,
-        zIndex: 'var(--z-modal)' as unknown as number,
+        zIndex: 'var(--z-modal)' as React.CSSProperties['zIndex'],
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -35,7 +36,7 @@ export function RankUpCelebration({
         }
       `}</style>
       <div style={{ animation: 'rankPop 0.6s ease forwards', textAlign: 'center' }}>
-        <div style={{ fontSize: '4rem', marginBottom: 'var(--space-4)' }}>🔥</div>
+        <div style={{ fontSize: 'var(--font-size-4xl)', marginBottom: 'var(--space-4)' }}>🔥</div>
         <div style={{ color: 'var(--color-text-muted)', fontSize: 'var(--font-size-lg)' }}>
           RANK UP!
         </div>

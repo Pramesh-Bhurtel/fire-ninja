@@ -1,3 +1,4 @@
+import type React from 'react';
 import { useEffect } from 'react';
 
 export function SkillUnlockNotification({
@@ -19,9 +20,9 @@ export function SkillUnlockNotification({
         top: 'var(--space-6)',
         left: '50%',
         transform: 'translateX(-50%)',
-        zIndex: 'var(--z-toast)' as unknown as number,
+        zIndex: 'var(--z-toast)' as React.CSSProperties['zIndex'],
         background: 'rgba(255, 69, 0, 0.9)',
-        color: '#fff',
+        color: 'var(--color-text)',
         borderRadius: 'var(--radius-full)',
         padding: 'var(--space-2) var(--space-6)',
         fontSize: 'var(--font-size-sm)',

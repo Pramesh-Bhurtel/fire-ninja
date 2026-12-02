@@ -1,10 +1,7 @@
+import type React from 'react';
 import { useEffect, useState } from 'react';
 
-interface BootScreenProps {
-  progress?: number; // 0.0 to 1.0
-}
-
-export function BootScreen({ progress = 0 }: BootScreenProps) {
+export function BootScreen() {
   const [dots, setDots] = useState('');
 
   useEffect(() => {
@@ -24,17 +21,17 @@ export function BootScreen({ progress = 0 }: BootScreenProps) {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        zIndex: 'var(--z-modal)',
+        zIndex: 'var(--z-modal)' as React.CSSProperties['zIndex'],
         userSelect: 'none',
       }}
     >
       {/* Title */}
-      <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+      <div style={{ textAlign: 'center', marginBottom: 'var(--space-12)' }}>
         <div
           style={{
             fontSize: 'var(--font-size-4xl)',
             fontWeight: 900,
-            background: 'linear-gradient(135deg, #ff4500, #ffcc00)',
+            background: 'linear-gradient(135deg, var(--color-primary), var(--color-accent))',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
             backgroundClip: 'text',
@@ -48,40 +45,19 @@ export function BootScreen({ progress = 0 }: BootScreenProps) {
           style={{
             color: 'var(--color-secondary)',
             fontSize: 'var(--font-size-lg)',
-            marginTop: '8px',
+            marginTop: 'var(--space-2)',
           }}
         >
           Maka Bosada Aag
         </div>
       </div>
 
-      {/* Progress bar */}
-      <div
-        style={{
-          width: '80%',
-          maxWidth: '400px',
-          height: '6px',
-          background: 'rgba(255,255,255,0.1)',
-          borderRadius: 'var(--radius-full)',
-          overflow: 'hidden',
-        }}
-      >
-        <div
-          style={{
-            width: `${Math.round(progress * 100)}%`,
-            height: '100%',
-            background: 'linear-gradient(90deg, var(--color-primary), var(--color-accent))',
-            borderRadius: 'var(--radius-full)',
-            transition: 'width 0.1s linear',
-          }}
-        />
-      </div>
-
+      {/* Animated loading indicator */}
       <div
         style={{
           color: 'var(--color-text-muted)',
           fontSize: 'var(--font-size-sm)',
-          marginTop: '12px',
+          marginTop: 'var(--space-3)',
         }}
       >
         Loading{dots}

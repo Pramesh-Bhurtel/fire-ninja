@@ -1,4 +1,6 @@
+import type React from 'react';
 import { useSettingsStore } from '../../stores/SettingsStore';
+import { useAudioStore } from '../../stores/AudioStore';
 import { AudioManager } from '../../audio/AudioManager';
 import { usePlayerStore } from '../../stores/PlayerStore';
 import { SaveManager } from '../../systems/SaveManager';
@@ -38,6 +40,7 @@ function VolumeSlider({
 export function Settings({ onBack }: { onBack: () => void }) {
   const { masterVolume, sfxVolume, musicVolume, setMasterVolume, setSFXVolume, setMusicVolume } =
     useSettingsStore();
+  const audioContextState = useAudioStore((s) => s.audioContextState);
   const { unlockedCosmetics } = usePlayerStore();
 
   function handleMasterVolume(v: number) {
@@ -61,6 +64,10 @@ export function Settings({ onBack }: { onBack: () => void }) {
     SaveManager.debouncedSave({ ...save, settings: { ...save.settings, musicVolume: v } });
   }
 
+  function handleUnlockAudio() {
+    AudioManager.init();
+  }
+
   return (
     <div
       style={{
@@ -71,7 +78,7 @@ export function Settings({ onBack }: { onBack: () => void }) {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        zIndex: 'var(--z-overlay)',
+        zIndex: 'var(--z-overlay)' as React.CSSProperties['zIndex'],
         padding: 'var(--space-8)',
       }}
     >
@@ -87,9 +94,48 @@ export function Settings({ onBack }: { onBack: () => void }) {
           gap: 'var(--space-6)',
         }}
       >
+        {/* Audio context status banner */}
+        {audioContextState === 'suspended' && (
+          <div
+            style={{
+              background: 'rgba(255, 69, 0, 0.1)',
+              border: '1px solid var(--color-border-active)',
+              borderRadius: 'var(--radius-sm)',
+              padding: 'var(--space-3)',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: 'var(--space-3)',
+            }}
+          >
+            <span style={{ color: 'var(--color-text-muted)', fontSize: 'var(--font-size-xs)' }}>
+              🔇 Audio blocked by browser
+            </span>
+            <button
+              className="btn-fire"
+              onClick={handleUnlockAudio}
+              style={{ padding: 'var(--space-1) var(--space-3)', fontSize: 'var(--font-size-xs)' }}
+            >
+              Unlock
+            </button>
+          </div>
+        )}
+        {audioContextState === 'running' && (
+          <div
+            style={{
+              color: 'var(--color-success)',
+              fontSize: 'var(--font-size-xs)',
+              textAlign: 'center',
+            }}
+          >
+            🔊 Audio active
+          </div>
+        )}
+
         <VolumeSlider label="🔊 Master Volume" value={masterVolume} onChange={handleMasterVolume} />
         <VolumeSlider label="🎮 SFX Volume" value={sfxVolume} onChange={handleSFXVolume} />
         <VolumeSlider label="🎵 Music Volume" value={musicVolume} onChange={handleMusicVolume} />
+
         {unlockedCosmetics.length > 0 && (
           <div>
             <div

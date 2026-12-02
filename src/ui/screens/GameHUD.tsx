@@ -1,3 +1,4 @@
+import type React from 'react';
 import { usePlayerStore, RANK_NAMES } from '../../stores/PlayerStore';
 import { useGameStore } from '../../stores/GameStore';
 
