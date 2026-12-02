@@ -1,6 +1,4 @@
-import type { Config } from 'prettier';
-
-const config: Config = {
+﻿const config = {
   singleQuote: true,
   trailingComma: 'es5',
   printWidth: 100,
