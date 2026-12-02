@@ -65,21 +65,24 @@ export default function App() {
       {/* Boot splash — shown until BootScene transitions to MainMenuScene */}
       {gamePhase === 'booting' && <BootScreen />}
       {/* Main menu */}
-      {gamePhase === 'menu' && !showSettings && currentSceneKey !== 'AchievementsScene' && currentSceneKey !== 'LeaderboardScene' && (
-        <MainMenu
-          onPlay={() => startScene('GameScene')}
-          onAR={() => startScene('ARModeScene')}
-          onSettings={() => {
-            setShowSettings(true);
-            useGameStore.getState().setCurrentScene('SettingsScene');
-          }}
-          onAchievements={() => startScene('AchievementsScene')}
-          onLeaderboard={() => {
-            useGameStore.getState().setCurrentScene('LeaderboardScene');
-          }}
-          onSoundboard={() => setShowSoundboard(true)}
-        />
-      )}
+      {gamePhase === 'menu' &&
+        !showSettings &&
+        currentSceneKey !== 'AchievementsScene' &&
+        currentSceneKey !== 'LeaderboardScene' && (
+          <MainMenu
+            onPlay={() => startScene('GameScene')}
+            onAR={() => startScene('ARModeScene')}
+            onSettings={() => {
+              setShowSettings(true);
+              useGameStore.getState().setCurrentScene('SettingsScene');
+            }}
+            onAchievements={() => startScene('AchievementsScene')}
+            onLeaderboard={() => {
+              useGameStore.getState().setCurrentScene('LeaderboardScene');
+            }}
+            onSoundboard={() => setShowSoundboard(true)}
+          />
+        )}
       {/* In-game HUD — only during regular (non-AR) gameplay */}
       {currentSceneKey !== 'ARModeScene' && <GameHUD />}
 

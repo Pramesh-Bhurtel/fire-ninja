@@ -100,7 +100,10 @@ export class ARModeScene extends Phaser.Scene {
         this.handTracker = new HandTracker();
         await this.handTracker.start(stream);
       } catch (trackerErr) {
-        console.warn('[ARModeScene] Hand tracking unavailable — falling back to pointer input:', trackerErr);
+        console.warn(
+          '[ARModeScene] Hand tracking unavailable — falling back to pointer input:',
+          trackerErr
+        );
         // Even without hand tracking, allow the game to run with pointer input.
         useARStore.getState().setARMode('active');
       }

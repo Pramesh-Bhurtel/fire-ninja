@@ -17,8 +17,7 @@ export class HandTracker {
       const { Hands } = HandsModule;
 
       this.hands = new Hands({
-        locateFile: (file: string) =>
-          `https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4/${file}`,
+        locateFile: (file: string) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4/${file}`,
       });
 
       this.hands.setOptions({

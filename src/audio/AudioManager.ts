@@ -23,9 +23,14 @@ let gestureUnlockAttached = false;
  */
 function resumeContext(): void {
   if (audioCtx && audioCtx.state === 'suspended') {
-    audioCtx.resume().then(() => {
-      useAudioStore.getState().setAudioContextState('running');
-    }).catch(() => {/* ignore */});
+    audioCtx
+      .resume()
+      .then(() => {
+        useAudioStore.getState().setAudioContextState('running');
+      })
+      .catch(() => {
+        /* ignore */
+      });
   }
 }
 
@@ -48,9 +53,14 @@ function attachGestureUnlock(): void {
   // Visibility change — suspend when hidden, resume when visible
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      audioCtx?.suspend().then(() => {
-        useAudioStore.getState().setAudioContextState('suspended');
-      }).catch(() => {/* ignore */});
+      audioCtx
+        ?.suspend()
+        .then(() => {
+          useAudioStore.getState().setAudioContextState('suspended');
+        })
+        .catch(() => {
+          /* ignore */
+        });
     } else {
       resumeContext();
     }
@@ -75,9 +85,9 @@ function getContext(): AudioContext {
     attachGestureUnlock();
 
     // Sync initial state to store
-    useAudioStore.getState().setAudioContextState(
-      audioCtx.state === 'running' ? 'running' : 'suspended'
-    );
+    useAudioStore
+      .getState()
+      .setAudioContextState(audioCtx.state === 'running' ? 'running' : 'suspended');
   }
   return audioCtx;
 }
@@ -140,11 +150,16 @@ export const AudioManager = {
     // Attempt to resume if still suspended (e.g. after a user gesture we may
     // not have caught yet via the global listener).
     if (ctx.state === 'suspended') {
-      ctx.resume().then(() => {
-        useAudioStore.getState().setAudioContextState('running');
-        // Re-attempt playback now that context is running
-        AudioManager.playSound(soundName, pitch, volume, position);
-      }).catch(() => {/* ignore */});
+      ctx
+        .resume()
+        .then(() => {
+          useAudioStore.getState().setAudioContextState('running');
+          // Re-attempt playback now that context is running
+          AudioManager.playSound(soundName, pitch, volume, position);
+        })
+        .catch(() => {
+          /* ignore */
+        });
       return;
     }
 

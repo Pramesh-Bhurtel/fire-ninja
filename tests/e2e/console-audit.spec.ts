@@ -46,9 +46,9 @@ test('app loads and runs with a clean console', async ({ page }) => {
   const viewport = page.viewportSize() ?? { width: 1280, height: 720 };
   const { width: W, height: H } = viewport;
   for (let i = 0; i < 6; i++) {
-    await page.mouse.move((i % 2 === 0 ? 0 : W), 0);
+    await page.mouse.move(i % 2 === 0 ? 0 : W, 0);
     await page.mouse.down();
-    await page.mouse.move((i % 2 === 0 ? W : 0), H, { steps: 15 });
+    await page.mouse.move(i % 2 === 0 ? W : 0, H, { steps: 15 });
     await page.mouse.up();
     await page.waitForTimeout(150);
   }
@@ -78,12 +78,14 @@ test('app loads and runs with a clean console', async ({ page }) => {
     (e) =>
       !/favicon|Download the React DevTools/i.test(e) &&
       // Chrome autoplay policy noise is environmental, not app errors
-      !/Autoplay is only allowed/i.test(e),
+      !/Autoplay is only allowed/i.test(e)
   );
   expect(consoleErrors, `Browser console errors:\n${consoleErrors.join('\n')}`).toEqual([]);
 });
 
-test('menu screens (settings, achievements, leaderboard, soundboard) load cleanly', async ({ page }) => {
+test('menu screens (settings, achievements, leaderboard, soundboard) load cleanly', async ({
+  page,
+}) => {
   await page.goto('/fire-ninja/');
 
   const playButton = page.locator('[data-testid="play-button"]');
@@ -120,8 +122,7 @@ test('menu screens (settings, achievements, leaderboard, soundboard) load cleanl
   await page.waitForTimeout(500);
 
   const consoleErrors = errors.filter(
-    (e) =>
-      !/favicon|Download the React DevTools|Autoplay is only allowed/i.test(e),
+    (e) => !/favicon|Download the React DevTools|Autoplay is only allowed/i.test(e)
   );
   console.log('Captured console errors (screens):', JSON.stringify(consoleErrors, null, 2));
   expect(consoleErrors, `Browser console errors:\n${consoleErrors.join('\n')}`).toEqual([]);
@@ -146,7 +147,7 @@ test('AR mode screen degrades gracefully without camera', async ({ page }) => {
       !/favicon|Download the React DevTools|Autoplay is only allowed/i.test(e) &&
       // Camera permission is denied in the test environment; only unhandled
       // failures count, not the expected denial itself.
-      !/Permission denied|NotAllowedError|Permission dismissed/i.test(e),
+      !/Permission denied|NotAllowedError|Permission dismissed/i.test(e)
   );
   console.log('Captured console errors (AR):', JSON.stringify(errors, null, 2));
   expect(pageErrors, `Uncaught page errors:\n${pageErrors.join('\n')}`).toEqual([]);
