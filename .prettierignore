@@ -1,0 +1,25 @@
+# Generated / build output
+dist/
+coverage/
+.vitest/
+
+# Test artifacts
+test-results/
+playwright-report/
+blob-report/
+
+# Spec & tooling state
+.kiro/
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# Audio & binary assets
+*.mp3
+*.png
+*.ico
+*.webp
+
+# Generated bundle size report
+bundle-size-report.md

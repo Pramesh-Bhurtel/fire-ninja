@@ -1,0 +1,94 @@
+import { usePlayerStore, RANK_NAMES } from '../../stores/PlayerStore';
+import { useARStore } from '../../stores/ARStore';
+
+export function ARModeHUD() {
+  const { combo, power, sessionScore, currentRankIndex } = usePlayerStore();
+  const { trackerReady, inferenceRate } = useARStore();
+
+  return (
+    <div
+      style={{
+        position: 'fixed',
+        inset: 0,
+        pointerEvents: 'none',
+        zIndex: 'var(--z-hud)' as React.CSSProperties['zIndex'],
+      }}
+    >
+      {/* Top status bar */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 'var(--space-4)',
+          left: 'var(--space-4)',
+          right: 'var(--space-4)',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'flex-start',
+        }}
+      >
+        {/* Left: power and score */}
+        <div
+          style={{
+            background: 'rgba(0,0,0,0.6)',
+            borderRadius: 'var(--radius-sm)',
+            padding: 'var(--space-2) var(--space-3)',
+          }}
+        >
+          <div style={{ color: 'var(--color-accent)', fontWeight: 700 }}>
+            ⚡ {power.toLocaleString()}
+          </div>
+          <div style={{ color: 'var(--color-primary)', fontWeight: 700 }}>
+            🔥 {sessionScore.toLocaleString()}
+          </div>
+        </div>
+
+        {/* Center: combo */}
+        {combo > 1 && (
+          <div
+            style={{
+              background: 'rgba(0,0,0,0.6)',
+              borderRadius: 'var(--radius-sm)',
+              padding: 'var(--space-2) var(--space-3)',
+              textAlign: 'center',
+            }}
+          >
+            <div
+              style={{
+                color: 'var(--color-primary)',
+                fontSize: 'var(--font-size-2xl)',
+                fontWeight: 900,
+              }}
+            >
+              ×{combo}
+            </div>
+            <div style={{ color: 'var(--color-text-muted)', fontSize: 'var(--font-size-xs)' }}>
+              COMBO
+            </div>
+          </div>
+        )}
+
+        {/* Right: hand-tracking status and rank */}
+        <div
+          style={{
+            background: 'rgba(0,0,0,0.6)',
+            borderRadius: 'var(--radius-sm)',
+            padding: 'var(--space-2) var(--space-3)',
+            textAlign: 'right',
+          }}
+        >
+          <div
+            style={{
+              color: trackerReady ? 'var(--color-success)' : 'var(--color-danger)',
+              fontSize: 'var(--font-size-xs)',
+            }}
+          >
+            {trackerReady ? `✋ ${inferenceRate} FPS` : '✋ Detecting...'}
+          </div>
+          <div style={{ color: 'var(--color-secondary)', fontSize: 'var(--font-size-xs)' }}>
+            {RANK_NAMES[currentRankIndex]}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

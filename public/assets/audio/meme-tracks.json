@@ -1,0 +1,38 @@
+[
+  {
+    "id": "bruh",
+    "label": "Bruh",
+    "filename": "boomx.mp3",
+    "color": "#ff4500"
+  },
+  {
+    "id": "boom",
+    "label": "Vine Boom",
+    "filename": "boom.mp3",
+    "color": "#ff8c00"
+  },
+  {
+    "id": "click1",
+    "label": "Pop",
+    "filename": "click.mp3",
+    "color": "#ffcc00"
+  },
+  {
+    "id": "click2",
+    "label": "Freeze",
+    "filename": "click2.mp3",
+    "color": "#00ccff"
+  },
+  {
+    "id": "click3",
+    "label": "Zap",
+    "filename": "click3.mp3",
+    "color": "#00ff88"
+  },
+  {
+    "id": "double-boom",
+    "label": "DOUBLE BOOM",
+    "filename": "boom.mp3",
+    "color": "#ff0000"
+  }
+]
