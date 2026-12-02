@@ -151,8 +151,11 @@ describe('AR degradation — camera permission denied', () => {
     const { ARModeScene } = await import('../../src/scenes/ARModeScene');
     const scene = new ARModeScene();
 
-    // Act: call create() which performs camera init
-    await expect(scene.create()).resolves.toBeUndefined();
+    // create() sets up the scene synchronously; camera init is triggered via initCamera()
+    scene.create();
+
+    // Act: initCamera() performs the getUserMedia call
+    await expect(scene.initCamera()).resolves.toBeUndefined();
 
     // Assert
     expect(useARStore.getState().cameraPermission).toBe('denied');
@@ -169,8 +172,9 @@ describe('AR degradation — camera permission denied', () => {
     const { ARModeScene } = await import('../../src/scenes/ARModeScene');
     const scene = new ARModeScene();
 
-    // create() must not throw even without mediaDevices
-    await expect(scene.create()).resolves.toBeUndefined();
+    // create() must not throw; initCamera() must not throw even without mediaDevices
+    scene.create();
+    await expect(scene.initCamera()).resolves.toBeUndefined();
   });
 
   it('leaves cameraPermission as "granted" when getUserMedia succeeds', async () => {
@@ -205,7 +209,9 @@ describe('AR degradation — camera permission denied', () => {
     const { ARModeScene } = await import('../../src/scenes/ARModeScene');
     const scene = new ARModeScene();
 
-    await expect(scene.create()).resolves.toBeUndefined();
+    // create() sets up the scene synchronously; camera init is triggered via initCamera()
+    scene.create();
+    await expect(scene.initCamera()).resolves.toBeUndefined();
 
     expect(useARStore.getState().cameraPermission).toBe('granted');
   });
