@@ -1,9 +1,15 @@
+import type React from 'react';
+import { useGameStore } from '../../stores/GameStore';
 import { usePlayerStore, RANK_NAMES } from '../../stores/PlayerStore';
 import { useARStore } from '../../stores/ARStore';
 
 export function ARModeHUD() {
+  const gamePhase = useGameStore((s) => s.gamePhase);
   const { combo, power, sessionScore, currentRankIndex } = usePlayerStore();
-  const { trackerReady, inferenceRate } = useARStore();
+  const { trackerReady, inferenceRate, arMode } = useARStore();
+
+  // Only render during active gameplay (not while the setup overlay is showing)
+  if (gamePhase !== 'playing') return null;
 
   return (
     <div
@@ -78,11 +84,18 @@ export function ARModeHUD() {
         >
           <div
             style={{
-              color: trackerReady ? 'var(--color-success)' : 'var(--color-danger)',
+              color:
+                arMode === 'active' && trackerReady
+                  ? 'var(--color-success)'
+                  : 'var(--color-accent)',
               fontSize: 'var(--font-size-xs)',
             }}
           >
-            {trackerReady ? `✋ ${inferenceRate} FPS` : '✋ Detecting...'}
+            {arMode === 'active' && trackerReady
+              ? `✋ ${inferenceRate} FPS`
+              : arMode === 'active'
+                ? '✋ Starting…'
+                : '✋ Detecting…'}
           </div>
           <div style={{ color: 'var(--color-secondary)', fontSize: 'var(--font-size-xs)' }}>
             {RANK_NAMES[currentRankIndex]}

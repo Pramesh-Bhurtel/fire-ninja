@@ -155,11 +155,18 @@ export default function App() {
         <SkillUnlockNotification message={notification} onDismiss={() => setNotification(null)} />
       )}
 
-      {/* AR mode overlays */}
-      {gamePhase === 'ar' && (
+      {/* AR mode overlays — shown while the AR scene is active (setup phase) or running */}
+      {(gamePhase === 'ar' || currentSceneKey === 'ARModeScene') && (
         <>
           <ARModeSetup
             permission={arCameraPermission}
+            onStart={() => {
+              const game = (window as unknown as { __phaserGame?: Phaser.Game }).__phaserGame;
+              const scene = game?.scene.getScene('ARModeScene') as
+                | import('./scenes/ARModeScene').ARModeScene
+                | undefined;
+              scene?.initCamera();
+            }}
             onReturn={() => {
               startScene('MainMenuScene');
               useGameStore.getState().setGamePhase('menu');

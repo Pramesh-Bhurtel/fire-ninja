@@ -1,11 +1,24 @@
+import type React from 'react';
+import { useState } from 'react';
+
 export function ARModeSetup({
   permission,
+  onStart,
   onReturn,
 }: {
   permission: 'unknown' | 'granted' | 'denied';
+  /** Called when the user clicks the "Start AR" button — triggers getUserMedia on a user gesture. */
+  onStart: () => void;
   onReturn: () => void;
 }) {
+  const [starting, setStarting] = useState(false);
+
   if (permission === 'granted') return null;
+
+  function handleStart() {
+    setStarting(true);
+    onStart();
+  }
 
   return (
     <div
@@ -32,10 +45,14 @@ export function ARModeSetup({
               color: 'var(--color-text-muted)',
               textAlign: 'center',
               maxWidth: '400px',
+              marginBottom: 'var(--space-6)',
             }}
           >
             Your camera was blocked. Enable camera permissions in your browser settings and reload.
           </p>
+          <button className="btn-fire" onClick={onReturn}>
+            Return to Standard Mode
+          </button>
         </>
       ) : (
         <>
@@ -52,11 +69,23 @@ export function ARModeSetup({
             Fire Ninja uses your front camera for hand tracking. All processing is local — no video
             is transmitted to any server.
           </p>
+          <button
+            className="btn-fire"
+            onClick={handleStart}
+            disabled={starting}
+            style={{ marginBottom: 'var(--space-4)' }}
+          >
+            {starting ? 'Starting…' : '🎮 Start AR Mode'}
+          </button>
+          <button
+            className="btn-fire"
+            onClick={onReturn}
+            style={{ background: 'rgba(255,255,255,0.08)', fontSize: 'var(--font-size-sm)' }}
+          >
+            Return to Standard Mode
+          </button>
         </>
       )}
-      <button className="btn-fire" onClick={onReturn}>
-        Return to Standard Mode
-      </button>
     </div>
   );
 }
