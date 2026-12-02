@@ -31,38 +31,11 @@ export class MainMenuScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
 
-    // Navigation buttons
-    this.createButton(width / 2, height * 0.5, '▶  PLAY', () => {
-      this.scene.start('GameScene');
-    });
-
-    this.createButton(width / 2, height * 0.6, '📷  AR MODE', () => {
-      this.scene.start('ARModeScene');
-    });
-
-    this.createButton(width / 2, height * 0.7, '⚙  SETTINGS', () => {
-      this.scene.start('SettingsScene');
-    });
-
-    this.createButton(width / 2, height * 0.8, '🏆  ACHIEVEMENTS', () => {
-      this.scene.start('AchievementsScene');
-    });
-  }
-
-  private createButton(x: number, y: number, label: string, onClick: () => void) {
-    const btn = this.add
-      .text(x, y, label, {
-        fontSize: '24px',
-        color: '#ffffff',
-        backgroundColor: '#1a0a00',
-        padding: { x: 24, y: 12 },
-      })
-      .setOrigin(0.5)
-      .setInteractive({ useHandCursor: true });
-
-    btn.on('pointerover', () => btn.setStyle({ color: '#ff4500' }));
-    btn.on('pointerout', () => btn.setStyle({ color: '#ffffff' }));
-    btn.on('pointerdown', onClick);
-    return btn;
+    // NOTE: navigation is owned by the React MainMenu overlay (src/ui/screens/MainMenu.tsx).
+    // Interactive Phaser buttons must NOT be created here: Phaser 4 receives
+    // window-level pointer input, so canvas buttons at the same screen
+    // coordinates as React UI fire on clicks intended for the overlay
+    // (e.g. the React "← Back" button overlapping the canvas ACHIEVEMENTS
+    // button caused Settings → Back to navigate to Achievements).
   }
 }

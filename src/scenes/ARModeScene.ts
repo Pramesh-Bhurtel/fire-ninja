@@ -65,24 +65,10 @@ export class ARModeScene extends Phaser.Scene {
       this.slashPath = [];
     });
 
-    // Back button (always visible so the user can exit if something goes wrong)
-    const back = this.add
-      .text(width / 2, height * 0.92, '← BACK TO MENU', {
-        fontSize: '18px',
-        color: '#fff',
-        backgroundColor: 'rgba(12,12,12,0.8)',
-        padding: { x: 16, y: 8 },
-      })
-      .setOrigin(0.5)
-      .setDepth(50)
-      .setInteractive({ useHandCursor: true });
-
-    back.on('pointerdown', () => {
-      this.shutdown();
-      this.scene.start('MainMenuScene');
-    });
-
-    // Space key to go back
+    // NOTE: No interactive canvas buttons here — navigation is owned by the
+    // React overlays (ARModeSetup / ARModeHUD) so canvas input never
+    // collides with overlay buttons (same invariant as MainMenu/GameOver).
+    // The Space key remains as a keyboard-only escape hatch.
     this.input.keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE).on('down', () => {
       this.shutdown();
       this.scene.start('MainMenuScene');

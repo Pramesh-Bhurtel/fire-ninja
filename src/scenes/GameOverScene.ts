@@ -44,33 +44,9 @@ export class GameOverScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
 
-    // Restart button
-    this.createButton(width / 2, height * 0.68, '🔄 RESTART', () => {
-      usePlayerStore.getState().resetRun();
-      this.scene.start('GameScene');
-    });
-
-    // Main menu button
-    this.createButton(width / 2, height * 0.8, '🏠 MAIN MENU', () => {
-      usePlayerStore.getState().resetRun();
-      this.scene.start('MainMenuScene');
-    });
-  }
-
-  private createButton(x: number, y: number, label: string, onClick: () => void) {
-    const btn = this.add
-      .text(x, y, label, {
-        fontSize: '22px',
-        color: '#ffffff',
-        backgroundColor: '#1a0a00',
-        padding: { x: 20, y: 10 },
-      })
-      .setOrigin(0.5)
-      .setInteractive({ useHandCursor: true });
-
-    btn.on('pointerover', () => btn.setStyle({ color: '#ff4500' }));
-    btn.on('pointerout', () => btn.setStyle({ color: '#ffffff' }));
-    btn.on('pointerdown', onClick);
-    return btn;
+    // NOTE: restart / main-menu navigation is owned by the React GameOver
+    // overlay (src/ui/screens/GameOver.tsx). Interactive Phaser buttons must
+    // NOT be created here — Phaser 4 receives window-level pointer input, so
+    // canvas buttons fire on clicks intended for the overlay above the canvas.
   }
 }

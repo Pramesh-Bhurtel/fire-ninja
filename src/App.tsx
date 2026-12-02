@@ -182,7 +182,15 @@ export default function App() {
               useGameStore.getState().setGamePhase('menu');
             }}
           />
-          <ARModeHUD />
+          <ARModeHUD
+            onExit={() => {
+              const game = (window as unknown as { __phaserGame?: Phaser.Game }).__phaserGame;
+              const scene = game?.scene.getScene('ARModeScene') as ARModeScene | undefined;
+              scene?.shutdown();
+              startScene('MainMenuScene');
+              useGameStore.getState().setGamePhase('menu');
+            }}
+          />
         </>
       )}
 

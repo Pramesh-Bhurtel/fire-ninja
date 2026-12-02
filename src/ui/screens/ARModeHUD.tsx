@@ -3,7 +3,7 @@ import { useGameStore } from '../../stores/GameStore';
 import { usePlayerStore, RANK_NAMES } from '../../stores/PlayerStore';
 import { useARStore } from '../../stores/ARStore';
 
-export function ARModeHUD() {
+export function ARModeHUD({ onExit }: { onExit: () => void }) {
   const gamePhase = useGameStore((s) => s.gamePhase);
   const { combo, power, sessionScore, currentRankIndex } = usePlayerStore();
   const { trackerReady, inferenceRate, arMode } = useARStore();
@@ -102,6 +102,26 @@ export function ARModeHUD() {
           </div>
         </div>
       </div>
+
+      {/* Exit button — React owns navigation; the canvas has no interactive
+          buttons in AR mode. Needs pointer events, so it sits outside the
+          pointer-events-none HUD chrome. */}
+      <button
+        className="btn-fire"
+        onClick={onExit}
+        style={{
+          position: 'absolute',
+          bottom: 'var(--space-4)',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          pointerEvents: 'auto',
+          background: 'rgba(255,255,255,0.08)',
+          fontSize: 'var(--font-size-sm)',
+          padding: 'var(--space-2) var(--space-4)',
+        }}
+      >
+        ← Back to Menu
+      </button>
     </div>
   );
 }

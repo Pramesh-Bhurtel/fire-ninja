@@ -1,5 +1,9 @@
 # Fire Ninja — Maka Bosada Aag 🔥
 
+**Version: V.0.1(b) (0.1.0-beta)** — see
+[`docs/release-notes-v0.1.0-beta.md`](docs/release-notes-v0.1.0-beta.md) for what
+changed in this release.
+
 A premium arcade fireball slash-em-up. Slice fireballs and stars, dodge bombs, build
 combos, level up, buy upgrades, and climb from **Spark** to **Maka Bosada Aag**. Includes
 a shop, active skills (Fire Nova, Time Freeze, Meteor Shower, Spirit Blade), an
@@ -14,7 +18,7 @@ Built as a TypeScript + React rewrite of the original vanilla-JS game (see
 | --------------------- | ---------------------------------------------------- |
 | UI                    | React 19, TypeScript                                 |
 | Build                 | Vite                                                 |
-| Game engine           | Phaser 3                                             |
+| Game engine           | Phaser 4                                             |
 | State management      | Zustand                                              |
 | Save validation       | Zod (IndexedDB persistence)                          |
 | Animation             | GSAP                                                 |
@@ -42,7 +46,30 @@ npm run type-check  # tsc --noEmit
 npm run build       # production build into dist/
 ```
 
-## Deployment
+## Changes in V.0.1(b)
+
+This is a rebuilt, runtime-verified release. Highlights:
+
+- Fixed the build: `vite.config.ts` no longer uses `__dirname` in an ES module
+  (commit `c4cf8ba`); it now uses `import.meta.dirname`, so `npm run build`
+  succeeds on current Node/Vite.
+- Fixed screen routing: canvas-drawn nav buttons in `MainMenuScene`,
+  `GameOverScene`, and `ARModeScene` collided with the React overlay buttons at
+  the same screen coordinates (clicking Settings "Back" landed on Achievements).
+  All menu and AR navigation is now owned by the React overlays; the scenes are
+  pure renderers.
+- Clean console at runtime: zero `console.error` and zero uncaught
+  `pageerror` across the full Playwright suite (7/7) and the console-audit
+  spec (3/3).
+- Test suite fully green: 235/235 Vitest tests, ~93% statement coverage.
+
+Full details: [`docs/release-notes-v0.1.0-beta.md`](docs/release-notes-v0.1.0-beta.md).
+
+## Build & Deploy
+
+```bash
+npm run build   # tsc -b && vite build → dist/
+```
 
 The site is deployed to **GitHub Pages** at
 `https://pramesh-bhurtel.github.io/fire-ninja/` by the GitHub Actions
@@ -113,5 +140,5 @@ tests/
   integration/ Vitest integration tests
   e2e/         Playwright specs
 public/        Static assets, manifest, icons, audio
-docs/          Migration audit
+docs/          Migration audit, release notes
 ```
