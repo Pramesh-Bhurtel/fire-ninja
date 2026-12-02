@@ -10,14 +10,7 @@ export class BootScene extends Phaser.Scene {
   }
 
   preload() {
-    // Audio assets — paths prefixed with BASE so they resolve correctly on any host
-    this.load.audio('boom', `${BASE}assets/audio/boom.mp3`);
-    this.load.audio('boomx', `${BASE}assets/audio/boomx.mp3`);
-    this.load.audio('click', `${BASE}assets/audio/click.mp3`);
-    this.load.audio('click2', `${BASE}assets/audio/click2.mp3`);
-    this.load.audio('click3', `${BASE}assets/audio/click3.mp3`);
-
-    // Progress bar
+    // Progress bar only — audio is loaded by AudioManager below, not via Phaser's loader
     const { width, height } = this.scale;
     const bar = this.add.graphics();
     this.load.on('progress', (value: number) => {
@@ -28,7 +21,10 @@ export class BootScene extends Phaser.Scene {
   }
 
   create() {
-    // Preload audio into AudioManager pools
+    // Preload audio into AudioManager pools.
+    // AudioContext is created here but will be suspended until the first
+    // user gesture; the gesture-unlock listeners attached by AudioManager
+    // will resume it automatically.
     Promise.all([
       AudioManager.preload('boom', `${BASE}assets/audio/boom.mp3`),
       AudioManager.preload('boomx', `${BASE}assets/audio/boomx.mp3`),

@@ -14,6 +14,48 @@ let masterGain: GainNode | null = null;
 let sfxBus: GainNode | null = null;
 let musicBus: GainNode | null = null;
 const pools = new Map<string, SoundPool>();
+let gestureUnlockAttached = false;
+
+/**
+ * Resume the AudioContext after a user gesture.  Browsers suspend any
+ * AudioContext that was created before — or without — a user interaction.
+ * We call resume() here and update the store so playback can proceed.
+ */
+function resumeContext(): void {
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume().then(() => {
+      useAudioStore.getState().setAudioContextState('running');
+    }).catch(() => {/* ignore */});
+  }
+}
+
+/**
+ * Attach one-time and persistent gesture listeners that unlock the
+ * AudioContext on the first user interaction and re-unlock it whenever
+ * the page becomes visible again after a suspend.
+ */
+function attachGestureUnlock(): void {
+  if (gestureUnlockAttached) return;
+  gestureUnlockAttached = true;
+
+  const unlock = () => resumeContext();
+
+  // Cover pointer, keyboard, and touch in one pass
+  document.addEventListener('pointerdown', unlock, { passive: true });
+  document.addEventListener('keydown', unlock, { passive: true });
+  document.addEventListener('touchstart', unlock, { passive: true });
+
+  // Visibility change — suspend when hidden, resume when visible
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      audioCtx?.suspend().then(() => {
+        useAudioStore.getState().setAudioContextState('suspended');
+      }).catch(() => {/* ignore */});
+    } else {
+      resumeContext();
+    }
+  });
+}
 
 function getContext(): AudioContext {
   if (!audioCtx) {
@@ -30,16 +72,12 @@ function getContext(): AudioContext {
     sfxBus.gain.value = 1.0;
     musicBus.gain.value = 0.8;
 
-    // Visibility change — suspend/resume
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        audioCtx?.suspend();
-        useAudioStore.getState().setAudioContextState('suspended');
-      } else {
-        audioCtx?.resume();
-        useAudioStore.getState().setAudioContextState('running');
-      }
-    });
+    attachGestureUnlock();
+
+    // Sync initial state to store
+    useAudioStore.getState().setAudioContextState(
+      audioCtx.state === 'running' ? 'running' : 'suspended'
+    );
   }
   return audioCtx;
 }
@@ -98,7 +136,17 @@ export const AudioManager = {
     position?: { x: number; y: number }
   ): void {
     const ctx = audioCtx;
-    if (!ctx || ctx.state === 'suspended') return;
+    if (!ctx) return;
+    // Attempt to resume if still suspended (e.g. after a user gesture we may
+    // not have caught yet via the global listener).
+    if (ctx.state === 'suspended') {
+      ctx.resume().then(() => {
+        useAudioStore.getState().setAudioContextState('running');
+        // Re-attempt playback now that context is running
+        AudioManager.playSound(soundName, pitch, volume, position);
+      }).catch(() => {/* ignore */});
+      return;
+    }
 
     const pool = pools.get(soundName);
     if (!pool) {
