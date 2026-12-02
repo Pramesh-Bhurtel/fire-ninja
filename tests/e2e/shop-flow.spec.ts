@@ -16,7 +16,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Shop panel open/close flow', () => {
   test('opens shop on pause and closes on resume', async ({ page }) => {
     // ── 1. Navigate to the app ──────────────────────────────────────────────
-    await page.goto('/');
+    await page.goto('/fire-ninja/');
 
     // Wait for the main menu to appear (the Play button text is "▶  PLAY")
     const playButton = page.getByRole('button', { name: /play/i });

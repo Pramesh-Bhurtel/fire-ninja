@@ -1,9 +1,13 @@
-import { defineConfig } from 'vitest/config';
+﻿import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { resolve } from 'path';
 
 export default defineConfig({
+  // GitHub Pages serves this project at https://pramesh-bhurtel.github.io/fire-ninja/,
+  // so all asset URLs must be prefixed with the repository name.
+  // If a custom domain is ever attached, change this back to '/'.
+  base: '/fire-ninja/',
   // Phaser's WebGL renderer statically requires the dev-only `phaser3spectorjs`
   // inspector when WEBGL_DEBUG is truthy. Defining it as `undefined` makes
   // `typeof WEBGL_DEBUG` evaluate to 'undefined' so the require is dead code.
@@ -30,7 +34,7 @@ export default defineConfig({
             },
           },
         ],
-        navigateFallback: '/index.html',
+        navigateFallback: '/fire-ninja/index.html',
       },
     }),
   ],
@@ -57,12 +61,12 @@ export default defineConfig({
       exclude: [
         // Entry point
         'src/main.tsx',
-        // React UI — requires a browser/renderer to test meaningfully
+        // React UI â€” requires a browser/renderer to test meaningfully
         'src/ui/**',
         'src/App.tsx',
-        // Phaser scenes — tightly coupled to the Phaser runtime
+        // Phaser scenes â€” tightly coupled to the Phaser runtime
         'src/scenes/**',
-        // AR layer — requires camera/MediaPipe at runtime
+        // AR layer â€” requires camera/MediaPipe at runtime
         'src/ar/**',
         // Thin React hook wrappers (no logic of their own)
         'src/hooks/**',

@@ -22,7 +22,7 @@ export function MemeSoundboard({ onClose }: { onClose?: () => void }) {
   const [playing, setPlaying] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch('/assets/audio/meme-tracks.json')
+    fetch(`${import.meta.env.BASE_URL}assets/audio/meme-tracks.json`)
       .then((r) => r.json())
       .then((data: MemeSoundEntry[]) => setTracks(data))
       .catch(() => console.warn('[MemeSoundboard] Failed to load meme-tracks.json'));

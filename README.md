@@ -44,18 +44,46 @@ npm run build       # production build into dist/
 
 ## Deployment
 
-Pushing to `main` triggers the GitHub Actions workflow, which builds the project
-and deploys `dist/` to **Cloudflare Pages**.
+The site is deployed to **GitHub Pages** at
+`https://pramesh-bhurtel.github.io/fire-ninja/` by the GitHub Actions
+workflow in `.github/workflows/ci.yml`.
 
-Required repository secrets:
+On every push to `main`, CI runs the full gate (lint, type-check, unit tests
+with coverage, build with the 500 KB chunk budget, `npm audit`, Playwright
+E2E). Only after all jobs pass does the `deploy` job build `dist/` and publish
+it via `actions/upload-pages-artifact` + `actions/deploy-pages`.
 
-| Secret                  | Purpose                                           |
-| ----------------------- | ------------------------------------------------- |
-| `CLOUDFLARE_API_TOKEN`  | API token with Cloudflare Pages deploy permission |
-| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account that owns the Pages project    |
+Required one-time repository settings (Settings → Pages):
 
-The site is a static SPA with a service worker (Workbox) — no server-side runtime
-is needed.
+- Source: **GitHub Actions** (not "Deploy from a branch")
+
+The workflow carries the required permissions (`contents: read`,
+`pages: write`, `id-token: write`); no secrets are needed.
+
+### Base path
+
+`vite.config.ts` sets `base: '/fire-ninja/'` because the project is served
+under the repository name. All asset URLs (JS chunks, CSS, the PWA manifest,
+service worker, icons, and audio) are resolved relative to this base. If a
+custom domain is ever attached to the Pages site, change `base` back to `'/'`.
+
+### Security headers on GitHub Pages
+
+GitHub Pages does not support per-file response headers, so
+`public/_headers` is **not served** — it is retained only as documentation
+(and for a potential future move to Cloudflare Pages/Netlify, which would
+serve it natively). The protections that _can_ be applied via HTML are in
+`index.html`:
+
+- `Content-Security-Policy` via `<meta http-equiv>` (note: `frame-ancestors`
+  is ignored in meta form, so click-jacking protection relies on GitHub's
+  edge behavior; `X-Frame-Options` cannot be set)
+- `Referrer-Policy: no-referrer` via `<meta name="referrer">`
+
+Headers that GitHub Pages cannot deliver for a static site:
+`X-Content-Type-Options`, `X-Frame-Options`, `Permissions-Policy`. This is a
+documented hosting limitation, verified at
+[securityheaders.com](https://securityheaders.com) after deployment.
 
 ## Known Spec Conflict: XP Curve
 

@@ -21,7 +21,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Fire Nova skill activation', () => {
   test('pressing A during gameplay triggers Fire Nova without crashing', async ({ page }) => {
     // ── 1. Navigate ─────────────────────────────────────────────────────────
-    await page.goto('/');
+    await page.goto('/fire-ninja/');
 
     const playButton = page.getByRole('button', { name: /play/i });
     await playButton.waitFor({ state: 'visible', timeout: 30_000 });

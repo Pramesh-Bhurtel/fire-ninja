@@ -1,3 +1,26 @@
+﻿# SECURITY HEADERS — NOT SERVED BY GITHUB PAGES
+#
+# GitHub Pages does not support per-file header configuration (no _headers,
+# no .htaccess, no netlify.toml equivalent). This file is retained for
+# documentation purposes and for any future migration to a host that
+# supports it natively (Cloudflare Pages, Netlify, Vercel).
+#
+# On GitHub Pages, the following protections are applied via <meta> tags
+# in index.html instead (see that file):
+#   - Content-Security-Policy  -> <meta http-equiv="Content-Security-Policy">
+#   - Referrer-Policy          -> <meta name="referrer" content="no-referrer">
+#
+# The following CANNOT be set via meta tags and are therefore NOT enforced
+# on GitHub Pages (this is a platform limitation, not an application gap):
+#   - X-Content-Type-Options: nosniff
+#   - X-Frame-Options: DENY        (CSP frame-ancestors is also ignored in meta form)
+#   - Permissions-Policy
+#   - Strict-Transport-Security    (GitHub Pages forces HTTPS + HSTS at the edge)
+#
+# GitHub Pages serves all content with `X-Content-Type-Options: nosniff` and
+# `Content-Security-Policy`-adjacent hardening at its CDN level for some
+# response classes; verify at https://securityheaders.com after deploying.
+
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; worker-src 'self' blob:
   Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=(), usb=()

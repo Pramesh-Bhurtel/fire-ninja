@@ -66,7 +66,7 @@ async function getHudScore(page: Page): Promise<number> {
 test.describe('complete game session', () => {
   test('play through until game over or scoring confirmed', async ({ page }) => {
     // ── 1. Open the app ────────────────────────────────────────────────────
-    await page.goto('/');
+    await page.goto('/fire-ninja/');
 
     // Wait for the Main Menu to be rendered (the Play button must be visible).
     const playButton = page.locator('[data-testid="play-button"]');

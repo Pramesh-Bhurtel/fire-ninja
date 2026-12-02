@@ -19,7 +19,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Settings – Master Volume persistence', () => {
   test('saves Master Volume to IndexedDB and restores it after reload', async ({ page }) => {
     // ── 1. Navigate to the app ──────────────────────────────────────────────
-    await page.goto('/');
+    await page.goto('/fire-ninja/');
 
     // Wait for the main menu React overlay to appear
     const settingsButton = page.getByRole('button', { name: /settings/i });
